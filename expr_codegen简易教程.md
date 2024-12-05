@@ -156,8 +156,8 @@ https://github.com/wukan1986/alpha_examples/blob/main/transformer/alpha191_trans
 
 生成的代码如何下断点调试？分两步
 ```python
-# 生成代码
-df = codegen_exec(df, _code_block_1, output_file="output1.py")
+# 生成文件
+df = codegen_exec(df, _code_block_1, output_file="output1.py", run_file=False)
 
 # 跳过转译，以模块方式调用，run_file后缀名非`.py`
 df = codegen_exec(df, _code_block_1, output_file="output1.py", run_file="output1")
@@ -166,8 +166,8 @@ df = codegen_exec(df, _code_block_1, output_file="output1.py", run_file="output1
 ### 示例7
 公式已经定型不用再改，如何最小改动跳过转译，长期使用？
 ```python
-# 生成代码
-df = codegen_exec(df, _code_block_1, output_file="output1.py")
+# 生成文件
+df = codegen_exec(df, _code_block_1, output_file="output1.py", run_file=False)
 
 # 跳过转译，以文件方式运行
 df = codegen_exec(df, _code_block_1, output_file="output1.py", run_file=True)
