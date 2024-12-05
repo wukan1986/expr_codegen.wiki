@@ -58,6 +58,10 @@
         - date: 日期时间。对时间粒度无要求，可以日月年，也可以秒分时。在横截面计算时用于分组，在时序计算时用于排序
         - asset: 资产。在时序指标计算前用于分组。
         - other: 其他特征/因子
+    - run_file: 可跳过转译，直接运行文件
+        - True: 直接运行`output_file`文件
+        - `out.py`: 直接运行`out.py`文件
+        - `out`: 直接运行`out`模块
 
 ## 基础语法
 
@@ -147,3 +151,24 @@ Alpha191一条条翻译成指定前缀规则的算子工作量太大了
 已经提供了`ast`翻译代码的示例供研究
 
 https://github.com/wukan1986/alpha_examples/blob/main/transformer/alpha191_transformer.py
+
+### 示例6
+
+生成的代码如何下断点调试？分两步
+```python
+# 生成代码
+df = codegen_exec(df, _code_block_1, output_file="output1.py")
+
+# 跳过转译，以模块方式调用，run_file后缀名非`.py`
+df = codegen_exec(df, _code_block_1, output_file="output1.py", run_file="output1")
+```
+
+### 示例7
+公式已经定型不用再改，如何最小改动跳过转译，长期使用？
+```python
+# 生成代码
+df = codegen_exec(df, _code_block_1, output_file="output1.py")
+
+# 跳过转译，以文件方式运行
+df = codegen_exec(df, _code_block_1, output_file="output1.py", run_file=True)
+```
