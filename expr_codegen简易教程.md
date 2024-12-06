@@ -164,6 +164,7 @@ df = codegen_exec(df, _code_block_1, output_file="output1.py", run_file="output1
 ```
 
 ### 示例7
+
 公式已经定型不用再改，如何最小改动跳过转译，长期使用？
 ```python
 # 生成文件
@@ -172,3 +173,18 @@ df = codegen_exec(df, _code_block_1, output_file="output1.py", run_file=False)
 # 跳过转译，以文件方式运行
 df = codegen_exec(df, _code_block_1, output_file="output1.py", run_file=True)
 ```
+
+### 示例8
+
+如何使用三元表达式？
+```python
+def _code_block_1():
+    A = if_else(OPEN>CLOSE,1,0)
+
+codes="""
+B=OPEN>CLOSE?1:0
+"""
+
+df = codegen_exec(df, _code_block_1, codes)
+```
+以上两种方法是等价的
