@@ -188,3 +188,37 @@ B=OPEN>CLOSE?1:0
 df = codegen_exec(df, _code_block_1, codes)
 ```
 以上两种方法是等价的
+
+### 示例9
+
+不少函数计算的结果会有异常值，如果多个函数嵌套，异常值会越来越多，异常值是每步计算都处理，还是最后一步再处理？如`ts_mean(ts_std_dev(CLOSE, 10), 5)`
+
+有两种方案：
+
+1. 修改`polars_ta`代码，保证每个函数在输出前的数据都修正了异常值，但这会导致效率低下。再者异常值是用`0/None/mean`等值填充都是看情况决定的
+2. 利用装饰器
+```python
+extra_codes = """
+from functools import wraps
+def fill_null_decorator(func):
+    @wraps(func)
+    def decorated(*args, **kwargs):
+        return fill_null(func(*args, **kwargs), 0)
+
+    return decorated
+
+# 对部分函数套装饰器
+ts_mean = fill_null_decorator(ts_mean)
+ts_std_dev = fill_null_decorator(ts_std_dev)
+"""
+
+
+def _code_block_1():
+    alpha_001 = ts_mean(ts_std_dev(CLOSE, 10), 5)
+
+
+df = codegen_exec(df, _code_block_1, extra_codes=extra_codes, output_file="1_out.py")
+
+```
+
+可以观察生成的"1_out.py"
