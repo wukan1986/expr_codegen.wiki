@@ -46,8 +46,8 @@
     - date/asset: 日期和资产字段名。用于分组和排序
     - style: 代码风格。
         - pandas: 使用`pd.DataFrame.groupby`
-        - polars_group: 使用`pl.DataFrame.group_by`
-        - polars_over(推荐): 使用`Expr.over`
+        - polars(推荐): 使用`Expr.over`
+        - sql: 生成`sql`语句
     - codes: 需转译的代码块。支持传入多块代码
         - 函数块：可以利用`IDE`的智能补全，方便编写
         - 字符串：可利用循环拼接表达式。支持持无法过Python语法检查的三元表达式
