@@ -228,7 +228,7 @@ df = codegen_exec(df, _code_block_1, extra_codes=extra_codes, output_file="1_out
 表达式最后一行是截面计算，是否可以只算最后一行?因为实盘时我只需要最后一行，这样能加快速度。
 
 ```python
-df = codegen_exec(df, _code_block_1, output_file="output1.py", , filter_last=True)
+df = codegen_exec(df, _code_block_1, output_file="output1.py", filter_last=True)
 ```
 
 它的效果是
