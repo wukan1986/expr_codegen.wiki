@@ -240,3 +240,11 @@ df = func_1_cl(df).drop(*[])
 ```
 
 其中`df = filter_last(df)`是新插入的语句。插入位置的原则是: 最后一个`ts`函数之后
+
+例如：
+```python
+A = cs_rank(CLOSE, True)
+B = ts_returns(CLOSE, 5)
+```
+
+它两是并行的，先后算无所谓，但工具会调整成先算`ts`,然后`filter`,再算`cs`
