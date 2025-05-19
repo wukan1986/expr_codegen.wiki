@@ -50,7 +50,7 @@
         - sql: 生成`sql`语句
     - codes: 需转译的代码块。支持传入多块代码
         - 函数块：可以利用`IDE`的智能补全，方便编写
-        - 字符串：可利用循环拼接表达式。支持持无法过Python语法检查的三元表达式
+        - 字符串：可利用循环拼接表达式。支持无法过Python语法检查的三元表达式
     - extra_codes: 原样复制到目标代码中的字符串
 2.  执行生成的代码(exec)
     - `df`不为`None`就会`exec`执行生成的代码
@@ -225,7 +225,7 @@ df = codegen_exec(df, _code_block_1, extra_codes=extra_codes, output_file="1_out
 
 ### 示例10
 
-表达式最后一行是截面计算，是否可以只算最后一行?因为实盘时我只需要最后一行，这样能加快速度。
+表达式最后一步是截面计算，是否可以只算最后一天?因为实盘时我只需要最后一行，这样能加快速度。
 
 ```python
 df = codegen_exec(df, _code_block_1, output_file="output1.py", filter_last=True)
@@ -247,4 +247,4 @@ A = cs_rank(CLOSE, True)
 B = ts_returns(CLOSE, 5)
 ```
 
-它两是并行的，先后算无所谓，但工具会调整成先算`ts`,然后`filter`,再算`cs`
+它两是并行的，先算后算无所谓，但工具会调整成先算`ts`,然后`filter`,再算`cs`
