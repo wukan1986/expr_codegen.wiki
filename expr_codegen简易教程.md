@@ -239,7 +239,10 @@ df = func_0_cs__date(df.sort(_DATE_)).drop(*[])
 df = func_1_cl(df).drop(*[])
 ```
 
-其中`df = filter_last(df)`是新插入的语句。插入位置的原则是: 最后一个`ts`函数之后
+其中`df = filter_last(df)`是新插入的语句。插入位置的原则是: 
+
+1. 最后一个`ts`函数之后
+2. 没有`ts`函数，插入在第一位
 
 例如：
 ```python
