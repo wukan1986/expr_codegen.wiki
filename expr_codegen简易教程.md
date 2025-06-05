@@ -121,6 +121,19 @@ df = codegen_exec(df, _code_block_1, output_file='output.py',template_file='temp
 
 所以，`polars_ta`本质只是一个符合前缀规则的算子库。用户可以开发自己的算子库
 
+3. 如果只有少量代码要插入，可以更简洁
+```python
+def _code_block_1():
+    def cs_rank_if(condition, factor):
+        """可实现动态票池功能。但无法实现仅算票池中的时序指标"""
+        # 不支持expr_codegen语法，只支持Python原生语法
+        # 所以没有[1],只能用ts_delay(,1)等
+        return cs_rank(if_else(condition, factor, None))
+
+df = codegen_exec(df, _code_block_1, output_file='output.py')
+```
+
+
 ### 示例3
 
 聚宽数据字段名与本工具默认设置不同
@@ -138,7 +151,7 @@ df = codegen_exec(df, _code_block_1, date='time', asset='code')
 
 除了生成因子，是否能生成机器学习的标签?
 
-标签是未来数据，本质上只要平移即可，`[-1]`最简洁
+标签是未来数据，本质上只要平移即可，`[-1]`最简洁，底层会替换成`ts_delay(,-1)`
 
 ```python
 收益率_第一天开盘入场_第二天收盘出场 = CLOSE[-2]/OPEN[-1]-1
