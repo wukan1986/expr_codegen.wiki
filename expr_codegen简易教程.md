@@ -238,21 +238,21 @@ df = codegen_exec(df, _code_block_1, extra_codes=extra_codes, output_file="1_out
 
 ### 示例10
 
-表达式最后一步是截面计算，是否可以只算最后一天?因为实盘时我只需要最后一行，这样能加快速度。
+表达式最后一步是截面计算，是否可以只算最后两天?因为实盘时我只需要最后一行，这样能加快速度。
 
 ```python
-df = codegen_exec(df, _code_block_1, output_file="output1.py", filter_last=True)
+df = codegen_exec(df, _code_block_1, output_file="output1.py", ge_date_idx=-2)
 ```
 
 它的效果是
 ```python
 df = func_0_ts__asset(df.sort(_ASSET_, _DATE_)).drop(*[])
-df = filter_last(df)
+df = _filter_last(df, ge_date_idx)
 df = func_0_cs__date(df.sort(_DATE_)).drop(*[])
 df = func_1_cl(df).drop(*[])
 ```
 
-其中`df = filter_last(df)`是新插入的语句。插入位置的原则是: 
+其中`df = _filter_last(df, ge_date_idx)`是新插入的语句。插入位置的原则是: 
 
 1. 最后一个`ts`函数之后
 2. 没有`ts`函数，插入在第一位
